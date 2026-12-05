@@ -1,5 +1,7 @@
 import os 
 
+restaurantes  = ['Hamburguer','Pizza']
+
 def nome_do_programa():
     print('''
 ░██████╗░█████╗░██████╗░░█████╗░██████╗░  ███████╗██╗░░██╗██████╗░██████╗░███████╗░██████╗░██████╗
@@ -29,10 +31,10 @@ def escolher_opcoes():
         ### Se não indicarmos que a variavel valor escolhida não é int, sempre pegar os elses da condições.
 
         if (valor_escolhido == 1 ):
-            print('Cadastrar Restaurante')
+            cadastrar_restaurante()
 
         elif (valor_escolhido == 2):
-            print('Listar Restaurantes')
+            listar_restaurantes()
 
         elif(valor_escolhido == 3):
             print('Ativar Restaurante')
@@ -46,15 +48,40 @@ def escolher_opcoes():
         opcao_invalida()
 
 def finalizar_app ():
-    os.system('cls')
-    print('Encerrando Programa')
+    substituindo_subtitulo('Encerrando Programa')
 
 def opcao_invalida():
-    print('Valor invalido!\n ')
-    input('Digite alguma uma tecla para voltar ao menu:')
+    substituindo_subtitulo ('Valor invalido')
+    limpando_terminal()
+
+def cadastrar_restaurante():
+    substituindo_subtitulo('Cadastro de novos restaurantes\n')
+    nome_restaurante = (input('Digite o nome do Restaurante que deseja cadastrar: '))
+
+    # Essa linha abaixo, a palavra append funciona para adicionar a lista. 
+
+    restaurantes.append(nome_restaurante)
+    print(f'O restaurante {nome_restaurante} foi cadastrado com sucesso')
+    input('\nDê enter para voltar para o meu principal: ')
+    main()
+
+def listar_restaurantes():
+    substituindo_subtitulo('Listando Restaurante')
+
+    for nome_restaurante in restaurantes:
+        print(f'- {nome_restaurante}')
+    
+    limpando_terminal()
+
+def substituindo_subtitulo(texto):
+    os.system('cls')
+    print(texto)
+    print()
+
+def limpando_terminal():
+    input('\nDê enter para voltar para o meu principal: ')
     main()
     
-
 def main():
     os.system('cls')
     nome_do_programa()
