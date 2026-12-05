@@ -5,12 +5,12 @@ import os
 # - Lista com Quatro nomes
 # - Lista com o ano que você nasceu e o nao atual 
 
-def limpando_o_terminal():
-    os.system('cls')
+def separando_atividades():
+    print('-------------------------------------------------------------------------------------------------')
+
 
 
 print (' Atividade 1:')
-print()
 
 decimal = [1,2,3,4,5,6,7,8,9,10,]
 
@@ -22,6 +22,7 @@ print(f'\nLista de 1 a 9: {decimal}')
 print(f'\nLista de Nomes: {nomes}')
 print(f'\nLista de data atual e a de nascimento: {data}')
 
+separando_atividades()
 
 # Crie uma lista e utilize um loop for para pecorrer todos os elementos da lista
 print('\nAtividade 2:')
@@ -31,7 +32,7 @@ livros_lidos = ['Mais esperto que o Diabo','O pode do Habito','Hobbit']
 for livro in livros_lidos:
     print(f'- {livro}')
 
-
+separando_atividades()
 #Utilize o loop for para caucular a soma dos numeros impares de 1 a 0 
 print()
 print('Atividade 3:')
@@ -44,6 +45,8 @@ for numero in range (11):
     if numero % 2 != 0:
         soma += numero
 print(f'A soma dos impares é de: {soma}')
+
+separando_atividades()
 
 print()
 print('Atividade 4')
