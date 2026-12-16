@@ -77,19 +77,24 @@ def cadastrar_restaurante():
 def listar_restaurantes():
     substituindo_subtitulo('Listando Restaurante')
 
+    print (f'{'Nome'.ljust(22)} | {'Categoria'.ljust(20)} | {'Status.'}')
+
     for nome_restaurantes in restaurantes:
 
         restaurante = nome_restaurantes ['nome']
         categoria = nome_restaurantes ['Categoria']
-        ativo = nome_restaurantes ['Ativo']
-
-        print(f'- {restaurante} | {categoria} | {ativo}')
+        ativo = 'Ativido' if nome_restaurantes ['Ativo'] else 'Desativado' # isso se chama Ternanrio 
+        
+        print(f'- {restaurante.ljust(20)} | {categoria.ljust(20)} | {ativo}')
     
     limpando_terminal()
 
 def substituindo_subtitulo(texto):
     os.system('cls')
+    linha = '*' * (len(texto))
+    print(linha)
     print(texto)
+    print(linha)
     print()
 
 def limpando_terminal():
